@@ -21,7 +21,7 @@ puts "日 月 火 水 木 金 土"
 
 print "   " * first_date.wday
 (first_date..last_date).each do |date|
-  print date.day.to_s.rjust(2) + " "
-  print "\n" if date.wday == 6
+  print date.day.to_s.rjust(2)
+  print date.saturday? ? "\n" : " "
 end
-print "\n" unless last_date.wday == 6
+print "\n" unless last_date.saturday?
